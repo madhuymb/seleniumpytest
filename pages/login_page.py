@@ -1,4 +1,6 @@
 import os
+from time import sleep
+
 from pages.page_base import PageBase
 from locators.login_locators import LoginLocators
 from utilities.yaml_reader import YamlReader
@@ -23,3 +25,10 @@ class LoginPage(PageBase):
     def validation(self):
         self.wait_for_visibility(LoginLocators.DASHBOARD_TEXT)
         assert self.is_element_displayed(LoginLocators.DASHBOARD_TEXT), "dashboard not displayed"
+
+    def logout(self):
+        self.wait_for_visibility(LoginLocators.logout_drop_down)
+        self.click(LoginLocators.logout_drop_down)
+        self.wait_for_visibility(LoginLocators.logout_button)
+        self.click(LoginLocators.logout_button)
+        sleep(1)
